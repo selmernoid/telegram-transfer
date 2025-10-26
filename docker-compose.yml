@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  telegram-forwarder:
+    build: .
+    container_name: telegram-forwarder
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Persist session files
+      - ./sessions:/app/sessions
+    stdin_open: true
+    tty: true
+    environment:
+      - SESSION_NAME=/app/sessions/forwarder
